@@ -1,0 +1,30 @@
+setuptools
+wheel
+
+# Backend Framework
+flask==3.0.0
+python-dotenv==1.0.0
+requests>=2.32.3
+
+# AI – Multi-Agent Framework
+smolagents==1.23.0
+litellm>=1.0.0
+
+# Data Libraries
+pandas
+numpy
+pydicom
+nibabel
+scikit-learn
+
+# Plotting
+matplotlib
+seaborn
+
+# Search
+duckduckgo-search>=4.0
+
+# Notebook Support (optional)
+notebook
+# jupyterlab  # optional
+

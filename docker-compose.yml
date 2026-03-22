@@ -1,0 +1,52 @@
+services:
+  # Backend service - FastAPI + Flask with supervisord
+  backend:
+    build:
+      context: .
+      dockerfile: backend.Dockerfile
+    container_name: maistro-backend
+    ports:
+      - "8000:8000"  # FastAPI
+      - "5000:5000"  # Flask (optional, for direct access)
+      - "8888:8888"  # Jupyter Notebook
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - DOCKER_MAISTRO_URL=http://localhost:5000
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Mount workspace
+      - ${WORKSPACE_PATH}:/workspace
+      # Mount output directory
+      - ./frontend/python_backend/output:/app/output
+    working_dir: /app
+    restart: unless-stopped
+    networks:
+      - maistro-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/", "&&", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Frontend service - Nginx serving React app
+  frontend:
+    build:
+      context: ./frontend/frontend
+      dockerfile: Dockerfile
+    container_name: maistro-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - maistro-network
+    restart: unless-stopped
+
+networks:
+  maistro-network:
+    driver: bridge

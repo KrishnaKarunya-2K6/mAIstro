@@ -1,0 +1,22 @@
+
+
+def get_tools():
+    """Return list of all available mAIstro tools"""
+    return [
+        PyRadiomicsFeatureExtractionTool(),
+        ExploratoryDataAnalysisTool(),
+        FeatureImportanceAnalysisTool(),
+        NNUNetTrainingTool(),
+        NNUNetInferenceTool(),
+        TotalSegmentatorTool(),
+        PyCaretClassificationTool(),
+        PyCaretInferenceTool(),
+        PyCaretRegressionInferenceTool(),
+        PyCaretRegressionTool(),
+        PyTorchResNetTrainingTool(),
+        PyTorchResNetInferenceTool(),
+        PyTorchInceptionV3TrainingTool(),
+        PyTorchInceptionV3InferenceTool(),
+        PyTorchVGG16TrainingTool(),
+        PyTorchVGG16InferenceTool()
+    ]

@@ -1,0 +1,114 @@
+# ============================================================
+# mAIstro - Docker Project .gitignore
+# ============================================================
+
+# --- Node.js (Docker builds these, don't commit) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Junk / OS files ---
+.Trash-0/
+**/.Trash-0/
+.DS_Store
+Thumbs.db
+
+# --- Gradio cache & certificates ---
+.gradio/
+**/.gradio/
+
+# --- CatBoost training artifacts ---
+catboost_info/
+**/catboost_info/
+
+# --- Untitled / scratch notebooks ---
+Untitled*.ipynb
+**/Untitled*.ipynb
+
+
+
+# --- Python Virtual Environments (use Docker instead) ---
+venv/
+env/
+.venv/
+ENV/
+
+# --- Environment & Secrets (NEVER commit these!) ---
+.env
+*.env.local
+*.env.*.local
+# Keep the example file (no real secrets)
+!.env.example
+
+# --- Docker runtime artifacts ---
+# (Dockerfiles and docker-compose ARE committed)
+.docker/
+
+# --- Build outputs ---
+dist/
+build/
+.next/
+.nuxt/
+frontend/frontend/dist/
+frontend/frontend/build/
+
+# --- IDE & Editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+logs/
+/var/log/
+
+# --- Output / generated files (Docker volume mounts these) ---
+output/
+outputs/
+frontend/python_backend/output/
+
+# --- Media files (generated outputs) ---
+*.mp4
+*.mp3
+*.wav
+*.avi
+*.mkv
+
+# --- Large ML Model files (too big for GitHub) ---
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.onnx
+
+# --- nnUNet model checkpoints (235MB each - use separate storage) ---
+backend/nnUNet_paths/
+
+# --- Large image datasets (share via Google Drive / HuggingFace) ---
+backend/data/image_datasets/
+backend/data/image_datasets_inference/
+# Note: Small CSV files in backend/data/tabulated_datasets/ ARE included
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Test artifacts ---
+coverage/

@@ -1,0 +1,44 @@
+services:
+  maistro-agents:
+    build: .
+    container_name: maistro-agents
+
+    ports:
+      - "5000:5000" # Backend Flask API
+      - "8888:8888" # Jupyter Notebook inside container
+
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+
+    volumes:
+      # Mount your ACTUAL workspace
+      - /c/Users/ROHITH/Downloads/mAIstro_workspace:/workspace
+
+      # Backend code stays inside /app
+      - ./app:/app
+
+      # Output folder shared with host
+      - ./output:/app/output
+
+      # Start script
+      - ./start.sh:/app/start.sh
+
+    working_dir: /app
+
+    restart: unless-stopped
+    networks:
+      - maistro-network
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+networks:
+  maistro-network:
+    driver: bridge
